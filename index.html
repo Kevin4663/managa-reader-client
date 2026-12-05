@@ -3,9 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Managa Reader</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+    <header class="navbar">
+        <a class="brand" href="#">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            Managa
+        </a>
+
+        <nav aria-label="Primary">
+            <ul class="nav-links">
+                <li><a href="#" aria-current="page">Library</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-spacer"></div>
+
+        <label class="search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+            <input type="search" placeholder="Search titles…" aria-label="Search titles">
+        </label>
+
+        <a class="avatar" href="#" aria-label="Account">GU</a>
+    </header>
+
+    <main class="content">
+        <div class="content-header">
+            <h1>Your Library <span id="library-count"></span></h1>
+            <button class="btn btn-primary" type="button" data-add-series>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add series
+            </button>
+        </div>
+
+        <section class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path>
+                    <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"></path>
+                    <path d="M9 8h7"></path>
+                </svg>
+            </div>
+            <h2>Your library is empty</h2>
+            <p>Import your first <code>.cbz</code> chapters to start building a library. Series and chapters stay on this device.</p>
+            <button class="btn btn-primary" type="button" data-add-series>Add series</button>
+        </section>
+
+        <ul class="card-grid" id="library-grid" hidden></ul>
+    </main>
+
+    <dialog class="dialog" id="add-series-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-header">
+            <h2 id="dialog-title">Add series</h2>
+            <button class="icon-btn" type="button" data-close-dialog aria-label="Close">&times;</button>
+        </div>
+        <div class="dialog-body">
+            <label class="field" for="series-title">
+                <span>Series title</span>
+                <input class="text-input" id="series-title" type="text" placeholder="Leave blank to use the file name" autocomplete="off" spellcheck="false">
+            </label>
+
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose or drop .cbz files">
+                <input id="cbz-input" type="file" accept=".cbz" multiple hidden>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 16V4"></path>
+                    <path d="m7 9 5-5 5 5"></path>
+                    <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path>
+                </svg>
+                <p><strong>Choose .cbz files</strong> or drag them here</p>
+                <p class="hint">Each file becomes one chapter</p>
+            </div>
+
+            <ul class="file-list" id="file-list"></ul>
+        </div>
+        <div class="dialog-footer">
+            <button class="btn btn-ghost" type="button" data-close-dialog>Cancel</button>
+            <button class="btn btn-primary" id="confirm-add" type="button" disabled>Add series</button>
+        </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
 </body>
 </html>
